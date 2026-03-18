@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS UI</title>
+<style>
+    body {
+        margin: 0;
+        background: radial-gradient(circle at center, #1a0d00, #000000);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        color: orange;
+    }.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.orb {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid orange;
+    box-shadow: 0 0 30px orange, inset 0 0 20px orange;
+    animation: pulse 2s infinite;
+    cursor: pointer;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.ring {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid orange;
+    border-radius: 50%;
+    top: -50px;
+    left: -50px;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.text {
+    margin-top: 30px;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+</style>
+</head>
+<body><div class="center">
+    <div class="ring"></div>
+    <div class="orb" id="orb"></div>
+    <div class="text" id="status">Initializing...</div>
+</div><script>
+
+const orb = document.getElementById('orb');
+const statusText = document.getElementById('status');
+
+// Speech setup
+const synth = window.speechSynthesis;
+
+function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    synth.speak(utterance);
+}
+
+// Intro speech on load
+window.onload = () => {
+    const intro = "Allow me to introduce myself. I am Jarvis, a virtual artificial intelligence. I am here to assist you with a variety of tasks, 24 hours a day, 7 days a week.";
+    speak(intro);
+    statusText.innerText = "JARVIS ONLINE";
+};
+
+// Invisible button logic (orb click)
+orb.addEventListener('click', () => {
+    statusText.innerText = "Listening...";
+    speak("Yes, how can I help you?");
+});
+
+</script></body>
+</html>
